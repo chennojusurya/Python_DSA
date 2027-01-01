@@ -1,0 +1,31 @@
+
+exp=input()
+t=[]
+res=""
+
+p={"+":1,"-":1,"*":2,"/":2,"^":3}
+
+for i in exp:
+    if i=="(":
+        t.append(i)
+
+    elif i.isalnum():
+        res+=i
+
+    elif i in ["+","-","*","/","^"]:
+        while (len(t)!=0 and t[-1]!="(" and
+               (p[i]<p[t[-1]] or
+               (p[i]==p[t[-1]] and i!="^"))):
+            res+=t.pop()
+
+        t.append(i)
+
+    elif i==")":
+        while t[-1]!="(":
+            res+=t.pop()
+        t.pop()
+
+while len(t)!=0:
+    res+=t.pop()
+
+print(res)

@@ -1,0 +1,6 @@
+l=list(map(int,input().split()))
+t=[]
+r=[]
+for i in range(0,len(l)):
+    t.append(i)
+    if( )
